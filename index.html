@@ -327,7 +327,9 @@ const R = {
   }
 };
 
-document.getElementById("nav").innerHTML = P.sections.map(s => `<a href="#${e(s.id)}">${e(s.label)}</a>`).join("");
+const navContact = P.sections.filter(s => s.id === "contact");
+const navAutres = P.sections.filter(s => s.id !== "contact");
+document.getElementById("nav").innerHTML = [...navContact, ...navAutres].map(s => `<a href="#${e(s.id)}">${e(s.label)}</a>`).join("");
 document.getElementById("main").innerHTML = P.sections.filter(s => R[s.id]).map(s =>
   `<section id="${e(s.id)}"${s.id === "accueil" ? ' class="hero"' : ""}>${R[s.id]()}</section>`).join("");
 document.getElementById("foot").textContent = `© ${new Date().getFullYear()} ${P.nom}. Portfolio BTS SIO.`;
